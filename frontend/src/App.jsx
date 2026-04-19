@@ -48,7 +48,9 @@ I'll search thousands of peer-reviewed publications and active clinical trials t
     setError(null);
 
     try {
-      const { data } = await axios.post('/api/chat', {
+      // const { data } = await axios.post('/api/chat', {
+      const baseURL = import.meta.env.VITE_API_URL || '';
+      const { data } = await axios.post(`${baseURL}/api/chat`, {
         sessionId,
         message: messageText,
         disease: patientContext?.disease,
